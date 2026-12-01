@@ -2,12 +2,12 @@ const cover=document.getElementById('cover'),left=document.getElementById('leftP
 let opened=false,spread=0;
 const pages=[
 [
-{title:'Little letters',html:'<p>Surat-surat kecilmu akan tinggal di sini.</p><div id="letters"></div>'},
+{title:'Little letters',html:'<p>ungkapan hatimu disini.</p><div id="letters"></div>'},
 {title:'A tiny photo album',html:'<p>Potongan momen yang ingin kamu simpan.</p><div class="photo-grid" id="photos"><div class="photo-placeholder">Your lovely<br>moments ♡</div><div class="photo-placeholder">Add photos<br>to begin ✿</div></div>'}
 ],
 [
 {title:'Things I love',html:'<p>Hal-hal kecil yang membuat hari terasa lebih manis:</p><p>✿ aroma bunga setelah hujan<br>✿ cahaya matahari di jendela<br>✿ lagu yang mengingatkan pada kenangan<br>✿ pesan baik dari seseorang</p>'},
-{title:'A blank page',html:'<p>Halaman ini milikmu. Isi dengan cerita, mimpi, atau kenangan yang ingin kamu simpan.</p><div class="ornament">♡ ✧ ♡</div>'}
+{title:'Keindahaan',html:'<p>Halaman ini milikmu. Isi dengan cerita, mimpi, atau kenangan yang ingin kamu simpan.</p><div class="ornament">♡ ✧ ♡</div>'}
 ]
 ];
 function showSpread(){let p=pages[spread];left.innerHTML=`<div class="ornament">❀ ✧ ❀</div><h3>${p[0].title}</h3>${p[0].html}<div class="page-num">${String(spread*2+1).padStart(2,'0')}</div>`;right.innerHTML=`<div class="ornament">✿</div><h3>${p[1].title}</h3>${p[1].html}<div class="page-num">${String(spread*2+2).padStart(2,'0')}</div>`;counter.textContent=`Page ${spread*2+1}–${spread*2+2}`;prev.disabled=spread===0;next.disabled=spread===pages.length-1;renderLetters();renderPhotos()}
